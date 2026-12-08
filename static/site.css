@@ -232,3 +232,4 @@ table.t td:first-child { font-weight: 500; }
   .tl-axis > span:not(.tl-bar) { display: none; }
   table.t { font-size: 13.5px; }
 }
+.prose.update { border-left: 2px solid var(--accent); padding-left: 18px; }
