@@ -133,6 +133,7 @@ figure { margin: 0; }
 .rec .o { font-weight: 400; color: var(--muted); }
 .rec .d { display: block; font-size: 14px; color: var(--muted); }
 .rec-intro { margin: 0 0 18px; color: var(--muted); max-width: 62ch; }
+.hero .rec { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 
 /* cards (work, writing) */
 .cards-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 22px; }
