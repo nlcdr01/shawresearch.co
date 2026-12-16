@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patent animation: CN115367152A docking coupling · Angus Shaw</title>
+<meta name="description" content="An interactive 3D animation explaining patent CN115367152A, a three-jaw quick-change coupling that lets a space robot arm pick up and lock onto tools in orbit.">
+<link rel="canonical" href="https://shawresearch.co/work/patent-animation.html">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080c18;--panel:#0f1527;--line:#223052;--ink:#e8ecf5;--dim:#9aa6c2;--hot:#ff8a3d;--cyan:#3fd8ff;--ok:#4be38a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header,main,section{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:28px;padding-bottom:14px}
+h1{font:700 clamp(30px,4.4vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 8px}
+h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
+header p{margin:0;color:var(--dim);max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding-bottom:28px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#view{position:relative;height:min(72vh,640px);min-height:380px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#14204a,#05070f 70%)}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none}
+#lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#lines path{fill:none;stroke:#ff8a3dcc;stroke-width:1.25}
+#lines circle{fill:var(--hot)}
+.lb{position:absolute;left:0;top:0;transform:translateY(-50%);font:500 13px/1.2 Barlow,sans-serif;color:#fff;white-space:nowrap;padding:4px 8px;border-radius:6px;background:#0b1224e0;border:1px solid var(--line)}
+.lb b{color:var(--dim);font-weight:500;margin-left:4px}
+#hud{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.pill{font:600 13px/1 Barlow,sans-serif;padding:7px 10px;border-radius:99px;background:#000a;border:1px solid var(--line)}
+#sw.on{color:var(--ok);border-color:var(--ok)}#link.on{color:var(--cyan);border-color:var(--cyan)}#mot.on{color:var(--hot);border-color:var(--hot)}
+#ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:600 15px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--dim)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--hot);color:var(--hot)}
+#scrub{flex:1 1 200px;accent-color:var(--hot);height:44px}
+label{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:15px;min-height:44px}
+label input{width:18px;height:18px;accent-color:var(--hot)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol button{width:100%;text-align:left;padding:12px 14px;display:block;height:auto}
+ol button strong{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}
+ol button span{display:none;font-weight:400;color:var(--dim);font-size:15px;line-height:1.5}
+ol button[aria-current=step]{border-color:var(--hot);background:#1a1a26}
+ol button[aria-current=step] strong{color:var(--hot)}
+ol button[aria-current=step] span{display:block}
+.note{color:var(--dim);font-size:14px;margin-top:10px}
+section{padding-top:28px;padding-bottom:28px;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+dt{color:var(--dim)}dd{margin:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 16px}
+.chain span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:15px}
+.chain i{color:var(--hot);font-style:normal}
+a{color:var(--cyan)}
+#err{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:20px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+<p style="margin:0 0 14px;font-size:15px"><a href="../work.html">← Angus Shaw · Work</a></p>
+<h1>Three jaws, one screw: how a robot arm swaps tools in orbit</h1>
+<p>Patent CN115367152A from Harbin Institute of Technology (Shenzhen). One motor drives a lead screw, which pulls three hinged jaws shut. V-shaped grooves square the tool up as the jaws close, and a switch tells the motor when it's locked. Drag to orbit the model, and scroll to zoom.</p>
+</header>
+<main>
+<div>
+<div id="view">
+<div id="labels"></div>
+<div id="hud"><span class="pill" id="mot">Motor idle</span><span class="pill" id="sw">Lock switch open</span><span class="pill" id="link">Electrical: open</span></div>
+<div id="err">The 3D view needs WebGL, and this browser didn't provide it.</div>
+</div>
+<div id="ctl">
+<button id="play" aria-label="Pause">Pause</button>
+<input id="scrub" type="range" min="0" max="16" step="0.01" value="0" aria-label="Animation time">
+<label><input type="checkbox" id="lbls" checked> Labels</label>
+<label><input type="checkbox" id="cut" checked> Cutaway</label>
+</div>
+</div>
+<div>
+<ol id="steps"></ol>
+<p class="note">Numbers in brackets are the patent's reference numerals. The patent gives no dimensions, so proportions here are illustrative, read from Figs. 1–3.</p>
+</div>
+</main>
+
+<section>
+<h2>The core mechanism in one line</h2>
+<div class="chain"><span>Drive motor 1-4</span><i>→</i><span>Lead screw 1-15 turns</span><i>→</i><span>T-nut 1-14 travels down</span><i>→</i><span>Slider 1-16 slides down rods 1-17</span><i>→</i><span>Hinged jaws 1-9 swing shut</span><i>→</i><span>Switch 1-5 stops the motor</span></div>
+<div class="cols">
+<div>
+<h2>What makes it work</h2>
+<p><strong>One actuator for all three jaws.</strong> The jaws are hinged to a single slider, so they close in parallel and stay synchronized without separate drives (claims 1 and 5).</p>
+<p><strong>Alignment is mechanical.</strong> The V-shaped guide grooves funnel each jaw to the narrow end of the V, which corrects position and rotation errors. Tapered locating pins finish the fit. That helps when the camera view is poor and the signal delay is long (claims 7 and 10).</p>
+<p><strong>Soft contact.</strong> Preload springs behind the slider add clamping force and lower contact stiffness, so nothing is crushed by rigid contact (claim 9).</p>
+<p><strong>Same part on both sides.</strong> The jaws can also hook the catch groove (1-19) under another active unit's upper plate. Two arms, or two satellites, can dock with each other, and the devices can be built into multi-limb robots (Figs. 4, 7, and 9).</p>
+</div>
+<div>
+<h2>Patent facts</h2>
+<dl>
+<dt>Title</dt><dd>Quick-install, quick-change device for space on-orbit service</dd>
+<dt>Applicant</dt><dd>Harbin Institute of Technology (Shenzhen)</dd>
+<dt>Inventors</dt><dd>Wei Cheng, Wei Qingsheng, Yue Chengfei, and Cao Xibin</dd>
+<dt>Filed</dt><dd>2022-08-30</dd>
+<dt>Published</dt><dd>2022-11-22 (A)</dd>
+<dt>Granted</dt><dd>2023-07-25 as CN115367152B</dd>
+<dt>Status</dt><dd>Active according to Google Patents, with expiry expected 2042-08-30</dd>
+<dt>CPC</dt><dd>B64G1/646 (docking and rendezvous systems)</dd>
+<dt>Claims</dt><dd>10 (1 independent)</dd>
+</dl>
+<p class="note">Source: <a href="https://patents.google.com/patent/CN115367152A/en">Google Patents, CN115367152A</a>. The linkage between slider and jaw is drawn here as a simple link. In the patent, each jaw runs in a jaw sliding groove (1-10) that is hinged to its bracket (1-11).</p>
+</div>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const STEPS=[
+{t:0,n:'1. Approach',d:'The arm brings the active end (1) up to the tool’s passive end (2) with the jaws open. The two don’t need to line up: here the tool is 14° off and shifted to one side.'},
+{t:3.5,n:'2. Clamp and self-align',d:'The drive motor (1-4) turns the lead screw (1-15). The T-nut (1-14) runs down the thread and takes the jaw-drive slider (1-16) down the slide rods (1-17). The slider is hinged to all three jaws (1-9), so they swing inward together. As they close, they ride into the V-shaped guide grooves (2-1), which turn the tool square and centre it. Tapered locating pins drop into their grooves. Preload springs (1-18) keep the contact soft.'},
+{t:7.8,n:'3. Lock',d:'At the bottom of the rods, a metal contact on the slider touches the lock-detection switch (1-5). The switch tells the motor to stop and hold. The mechanical connection is made.'},
+{t:8.8,n:'4. Connect',d:'The electrical interfaces (1-20 and 2-2) are now mated. A serial link carries motor and sensor commands and data across the joint, so the arm can run the tool.'},
+{t:12,n:'5. Release',d:'To change tools, the motor runs in reverse. The slider rises, the jaws swing open, and the tool lifts free. The arm can then pick up the next one.'}];
+const T=16,$=i=>document.getElementById(i);
+$('steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><strong>${s.n}</strong><span>${s.d}</span></button></li>`).join('');
+const stepBtns=[...document.querySelectorAll('#steps button')];
+const view=$('view');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('err').style.display='grid'}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+view.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,.1,200);
+cam.position.set(9,4.6,10.5);
+const ctrl=new THREE.OrbitControls(cam,renderer.domElement);
+ctrl.target.set(0,.8,0);ctrl.enableDamping=true;ctrl.minDistance=5;ctrl.maxDistance=22;
+scene.add(new THREE.HemisphereLight(0xbfd4ff,0x1a1020,.75));
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(6,10,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x6fa8ff,.7);rim.position.set(-6,3,-7);scene.add(rim);
+// stars
+{const g=new THREE.BufferGeometry(),p=[];for(let i=0;i<900;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();v.multiplyScalar(60+Math.random()*40);p.push(v.x,v.y,v.z)}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xaabbdd,size:.18})))}
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.6,roughness:.38},o));
+const steel=M(0x9aa3b5),dark=M(0x3a4256,{roughness:.5}),alu=M(0xc9d2de,{metalness:.75,roughness:.25}),
+hot=M(0xff8a3d,{metalness:.4,roughness:.35,emissive:0x331400}),jawM=M(0xf2f5fa,{metalness:.55,roughness:.2,emissive:0x2a3550}),
+tool=M(0x4a5570),glass=M(0x112244,{metalness:.9,roughness:.05,emissive:0x0a2a55}),
+sleeveM=M(0x7b8599,{transparent:true,opacity:.28,depthWrite:false}),
+swM=M(0x552222,{emissive:0xaa1a1a,emissiveIntensity:.6}),
+plugA=M(0x203040,{emissive:0x3fd8ff,emissiveIntensity:0}),plugB=M(0x203040,{emissive:0x3fd8ff,emissiveIntensity:0}),
+motorM=M(0x2a2f3c,{emissive:0xff8a3d,emissiveIntensity:0});
+const cyl=(rt,rb,h,m,y,seg=48)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.y=y;return o};
+const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+const polar=(r,a,y)=>new THREE.Vector3(r*Math.cos(a),y,-r*Math.sin(a));
+const D=Math.PI/180,JA=[0,120,240].map(a=>a*D);
+const unitCyl=new THREE.CylinderGeometry(1,1,1,12);
+function between(m,a,b){const d=b.clone().sub(a);m.position.copy(a).add(b).multiplyScalar(.5);m.scale.y=d.length();m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}
+class Helix extends THREE.Curve{constructor(r,turns,h){super();this.r=r;this.k=turns;this.h=h}getPoint(t,v=new THREE.Vector3()){const a=t*this.k*Math.PI*2;return v.set(this.r*Math.cos(a),t*this.h,this.r*Math.sin(a))}}
+
+// ===== Active unit (1) =====
+const A=new THREE.Group();scene.add(A);
+A.add(cyl(.55,.65,4,dark,-5.3));                 // arm stub
+A.add(cyl(1.2,1.2,.25,steel,-3.25));              // 1-1 bottom flange
+for(let i=0;i<8;i++){const b=cyl(.07,.07,.3,dark,-3.25,10);b.position.add(polar(1.02,i*45*D,0));A.add(b)}
+const sleeve=cyl(.85,.85,1.9,sleeveM,-2.1);A.add(sleeve);   // 1-2 motor sleeve
+const motor=cyl(.6,.6,1.4,motorM,-2.15);A.add(motor);       // 1-4 motor
+A.add(cyl(1,1,.1,steel,-1.12));                    // 1-3 upper connecting plate
+A.add(cyl(1.75,1.75,.12,steel,-.96));              // 1-7 lower plate
+const upper=cyl(1.5,1.5,.14,steel,1.3);A.add(upper); // 1-12 upper plate
+A.add(cyl(.24,.24,.14,dark,1.31,24));             // 1-13 screw bearing
+// 1-19 catch groove under upper plate (ring)
+A.add(cyl(1.38,1.38,.06,dark,1.2));
+// lead screw 1-15
+const screw=new THREE.Group();A.add(screw);
+screw.add(cyl(.11,.11,3.9,alu,-.7,16));
+{const th=new THREE.Mesh(new THREE.TubeGeometry(new Helix(.12,26,3.3),400,.025,6),hot);th.position.y=-2.1;screw.add(th)}
+// slide rods 1-17, springs 1-18
+const rodA=JA.map(a=>a+60*D),springs=[];
+rodA.forEach(a=>{const r=cyl(.05,.05,2.15,alu,.17,12);r.position.add(polar(1.1,a,0));A.add(r);
+ const s=new THREE.Mesh(new THREE.TubeGeometry(new Helix(.11,7,1),200,.022,6),M(0x8fe0a0,{metalness:.5}));s.position.copy(polar(1.1,a,-.9));A.add(s);springs.push(s)});
+// slider 1-16 with T-nut 1-14
+const slider=new THREE.Group();A.add(slider);
+{const sh=new THREE.Shape();for(let i=0;i<6;i++){const a=i*60*D+(i%2?0:0),r=i%2?1.25:1.32;const p=[r*Math.cos(i*60*D),r*Math.sin(i*60*D)];i?sh.lineTo(...p):sh.moveTo(...p)}sh.closePath();
+ const g=new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false});g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,hot);m.position.y=-.06;slider.add(m)}
+slider.add(cyl(.22,.22,.34,M(0xffb36b,{metalness:.5}),.05,6)); // T-nut
+// lock switch 1-5 on bracket 1-6
+const swPos=polar(.75,90*D,-.62);
+{const br=box(.1,.3,.22,dark);br.position.copy(swPos).add(new THREE.Vector3(0,-.1,0));A.add(br)}
+const sw=box(.22,.1,.22,swM);sw.position.copy(swPos);A.add(sw);
+// brackets 1-11 and V guide 1-8 between plates
+JA.forEach(a=>{const b=box(.2,2.2,.3,steel);b.position.copy(polar(1.48,a,.17));b.rotation.y=a;A.add(b);
+ [-1,1].forEach(s=>{const v=box(.04,.9,.45,alu);v.position.copy(polar(1.25,a+s*.2,.2));v.rotation.y=a+s*.6;A.add(v)})});
+// locating pin 1-21, groove 1-22, electrical 1-20
+{const p=new THREE.Mesh(new THREE.ConeGeometry(.14,.4,24),alu);p.position.copy(polar(.95,60*D,1.57));A.add(p)}
+{const g=new THREE.Mesh(new THREE.TorusGeometry(.16,.05,10,24),dark);g.rotation.x=Math.PI/2;g.position.copy(polar(.95,300*D,1.38));A.add(g)}
+const plug1=box(.5,.12,.3,plugA);plug1.position.copy(polar(.9,180*D,1.43));A.add(plug1);
+// jaws 1-9
+const jaws=[],links=[],PIV=new THREE.Vector3(1.62,1.35,0);
+JA.forEach(a=>{const root=new THREE.Group();root.rotation.y=a;A.add(root);
+ const piv=new THREE.Group();piv.position.copy(PIV);root.add(piv);
+ const arm=box(.14,1.72,.24,jawM);arm.position.set(0,.83,0);piv.add(arm);
+ const hook=box(.46,.17,.24,jawM);hook.position.set(-.16,1.62,0);piv.add(hook);
+ const tail=box(.12,.42,.2,jawM);tail.position.set(-.1,-.15,0);tail.rotation.z=.6;piv.add(tail);
+ const pin=cyl(.06,.06,.3,dark,0,12);pin.rotation.x=Math.PI/2;piv.add(pin);
+ const tip=new THREE.Object3D();tip.position.set(-.22,-.32,0);piv.add(tip);
+ const lk=new THREE.Mesh(unitCyl,dark);lk.scale.set(.04,1,.04);A.add(lk);
+ jaws.push({root,piv,tip,a});links.push(lk)});
+
+// ===== Passive unit (2) with end tool =====
+const P=new THREE.Group();scene.add(P);
+P.add(cyl(1.4,1.4,.14,steel,.07));                 // mating plate
+P.add(cyl(1.1,1.1,1.2,tool,.74));                   // body
+P.add(cyl(1.42,1.42,.18,steel,1.39));               // 2-5 flange (catch ledge)
+JA.forEach(a=>[-1,1].forEach(s=>{const v=box(.55,1.15,.05,alu);v.position.copy(polar(1.38,a,.72));
+ v.rotation.y=a;v.position.add(polar(.3,a+s*90*D,0));v.rotateX(s*.32);P.add(v)})); // 2-1 V grooves
+{const g=new THREE.Mesh(new THREE.TorusGeometry(.16,.05,10,24),dark);g.rotation.x=Math.PI/2;g.position.copy(polar(.95,60*D,0));P.add(g)} // 2-3
+{const p=new THREE.Mesh(new THREE.ConeGeometry(.14,.4,24),alu);p.rotation.x=Math.PI;p.position.copy(polar(.95,300*D,-.2));P.add(p)} // 2-4
+const plug2=box(.5,.12,.3,plugB);plug2.position.copy(polar(.9,180*D,-.06));P.add(plug2); // 2-2
+// end tool: camera head (Fig. 8)
+{const h=box(1.3,.9,1,tool);h.position.y=2.0;P.add(h);const l=cyl(.32,.38,.5,dark,2.05,32);l.rotation.z=Math.PI/2;l.position.x=.85;P.add(l);
+ const gl=cyl(.26,.26,.05,glass,2.05,32);gl.rotation.z=Math.PI/2;gl.position.x=1.11;P.add(gl)}
+
+// data pulses
+const pulses=[];for(let i=0;i<7;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.07,10,10),new THREE.MeshBasicMaterial({color:0x3fd8ff,transparent:true}));scene.add(s);pulses.push(s)}
+const path=new THREE.CatmullRomCurve3([[1.6,2.05,0],[.6,2.1,0],[-.4,1.9,0],[-.9,1.45,0],[-.85,.3,0],[-.5,-1.2,0],[0,-2.4,0],[0,-6,0]].map(p=>new THREE.Vector3(...p)));
+
+// ===== labels =====
+const W=new THREE.Vector3();
+const L=[
+['Drive motor','1-4',()=>motor.getWorldPosition(W).add(new THREE.Vector3(.6,0,.3)),[0,1,2,4]],
+['Lead screw','1-15',()=>W.set(.12,1.05,0),[1,4]],
+['Slider + T-nut','1-16, 1-14',()=>slider.getWorldPosition(W).add(new THREE.Vector3(1.2,0,.4)),[1,2,4]],
+['Preload springs','1-18',()=>springs[1].getWorldPosition(W).add(new THREE.Vector3(0,.25,0)),[1]],
+['Lock switch','1-5',()=>sw.getWorldPosition(W),[2]],
+['Jaw (×3)','1-9',()=>jaws[0].piv.localToWorld(W.set(0,1.2,0)),[0,1,4]],
+['V guide groove','2-1',()=>P.localToWorld(W.copy(polar(1.5,240*D,.8))),[1]],
+['Locating pin','1-21',()=>A.localToWorld(W.copy(polar(.95,60*D,1.7))),[0]],
+['Electrical interface','1-20 / 2-2',()=>A.localToWorld(W.copy(polar(.9,180*D,1.45))),[0,3]],
+['Bottom flange to arm','1-1',()=>W.set(1.2,-3.25,0),[0]],
+['End tool (camera)','',()=>P.localToWorld(W.set(.2,2.5,0)),[0,3,4]]];
+$('labels').innerHTML='<svg id="lines" aria-hidden="true"></svg>'+L.map(l=>`<div class="lb">${l[0]}${l[1]?`<b>${l[1]}</b>`:''}</div>`).join('');
+const svgL=$('lines');
+const lbEls=[...document.querySelectorAll('.lb')];
+
+// ===== state =====
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let t=0,playing=!reduce.matches,stage=-1;
+if(reduce.matches)t=9;
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';$('play').setAttribute('aria-label',p?'Pause':'Play')}
+setPlay(playing);
+$('play').onclick=()=>setPlay(!playing);
+$('scrub').oninput=e=>{t=+e.target.value;setPlay(false)};
+stepBtns.forEach(b=>b.onclick=()=>{t=STEPS[b.dataset.i].t+.01;pose()});
+$('cut').onchange=e=>{sleeveM.opacity=e.target.checked?.28:1;sleeveM.depthWrite=!e.target.checked};
+$('lbls').onchange=e=>$('labels').style.display=e.target.checked?'':'none';
+reduce.addEventListener?.('change',e=>setPlay(!e.matches));
+
+function pose(){
+ const c=ss(3.6,7.6,t)*(1-ss(12,14.4,t));            // closure 0..1
+ const sy=lerp(.9,-.5,c);
+ slider.position.y=sy;
+ screw.rotation.y=-(.9-sy)*22;
+ const th=-.42*(1-c);
+ springs.forEach(s=>s.scale.y=Math.max(.05,sy-.06+.9));
+ // passive
+ const ap=ss(0,3.4,t),al=ss(4.4,7.3,t),rl=ss(12.6,14.6,t),lv=ss(14.4,16,t);
+ let y=lerp(6.7,1.75,ap);y=lerp(y,1.37,al)+rl*.4+lv*5;
+ P.position.set(.3*(1-al),y,.15*(1-al));P.rotation.y=.24*(1-al);
+ A.updateMatrixWorld(true);
+ jaws.forEach((j,i)=>{j.piv.rotation.z=th;j.root.updateMatrixWorld(true);
+  const a=j.tip.getWorldPosition(new THREE.Vector3()),b=polar(1.2,j.a,sy+.06);between(links[i],b,a)});
+ const moving=(t>3.6&&t<7.6)||(t>12&&t<14.4);
+ const locked=t>=7.7&&t<12;
+ motorM.emissiveIntensity=moving?.9:0;
+ swM.color.set(locked?0x1f6b3a:0x552222);swM.emissive.set(locked?0x4be38a:0xaa1a1a);
+ const el=ss(8.2,8.8,t)*(1-ss(11.8,12.2,t));
+ plugA.emissiveIntensity=plugB.emissiveIntensity=el*1.4;
+ pulses.forEach((p,i)=>{const u=((t*.45+i/pulses.length)%1);p.position.copy(path.getPointAt(u));p.material.opacity=el;p.visible=el>.02});
+ $('mot').textContent=moving?(t<10?'Motor: closing':'Motor: opening'):(locked?'Motor: holding':'Motor idle');$('mot').classList.toggle('on',moving);
+ $('sw').textContent=locked?'Lock switch closed':'Lock switch open';$('sw').classList.toggle('on',locked);
+ $('link').textContent=el>.5?'Electrical: serial link up':'Electrical: open';$('link').classList.toggle('on',el>.5);
+ let s=0;STEPS.forEach((x,i)=>{if(t>=x.t)s=i});
+ if(s!==stage){stage=s;stepBtns.forEach((b,i)=>b.setAttribute('aria-current',i===s?'step':'false'))}
+ $('scrub').value=t;
+}
+function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(view);size();
+let last=performance.now();
+function frame(now){
+ const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+ if(playing){t=(t+dt)%T}
+ pose();ctrl.update();renderer.render(scene,cam);
+ const w=view.clientWidth,h=view.clientHeight;
+ // leader-line layout: labels stack in edge columns, a line runs to each part
+ const cx=new THREE.Vector3(0,.8,0).project(cam),mid=(cx.x+1)/2*w,side={l:[],r:[]};
+ L.forEach((l,i)=>{const p=l[2]().clone().project(cam),el=lbEls[i];
+  if(!(l[3].includes(stage)&&p.z<1)){el.style.display='none';return}
+  el.style.display='';const ax=(p.x+1)/2*w,ay=(1-p.y)/2*h;
+  side[ax<mid?'l':'r'].push({el,ax,ay,wd:el.offsetWidth})});
+ let d='',dots='';const top=60,bot=h-18,gap=30,pad=12;
+ for(const k of['l','r']){const a=side[k].sort((m,n)=>m.ay-n.ay);
+  a.forEach((o,i)=>o.y=Math.max(o.ay,top,i?a[i-1].y+gap:top));
+  for(let i=a.length-1;i>=0;i--)a[i].y=Math.min(a[i].y,i<a.length-1?a[i+1].y-gap:bot);
+  a.forEach(o=>{const x=k==='l'?pad:w-pad-o.wd,ex=k==='l'?x+o.wd:x,kx=k==='l'?ex+18:ex-18;
+   o.el.style.transform=`translate(${x}px,${o.y}px) translateY(-50%)`;
+   d+=`M${ex} ${o.y}H${kx}L${o.ax} ${o.ay}`;dots+=`<circle cx="${o.ax}" cy="${o.ay}" r="3"/>`})}
+ svgL.innerHTML=`<path d="${d}"/>`+dots;
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
