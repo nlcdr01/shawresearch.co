@@ -49,6 +49,30 @@ ol button span{display:none;font-weight:400;color:var(--dim);font-size:15px;line
 ol button[aria-current=step]{border-color:var(--hot);background:#1a1a26}
 ol button[aria-current=step] strong{color:var(--hot)}
 ol button[aria-current=step] span{display:block}
+ol button .bar{display:none;height:3px;margin-top:10px;border-radius:2px;background:linear-gradient(var(--hot),var(--hot)) 0/0% 100% no-repeat,#ffffff1a}
+ol button[aria-current=step] .bar{display:block}
+#lineage h3{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:0 0 4px}
+.intro{max-width:70ch;color:var(--dim);margin:0 0 20px}
+.tl{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.tl li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:12px 0 12px 20px}
+.tl li::before{content:"";position:absolute;left:-7px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--dim)}
+.tl time{font:700 20px/1.2 "Barlow Condensed",sans-serif;color:var(--dim)}
+.tl p{margin:0;color:var(--dim);font-size:15px;max-width:68ch}
+.tl .st{font:600 12px/1 Barlow,sans-serif;padding:6px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.st.fl{color:var(--ok);border-color:#4be38a66}.st.gr{color:var(--cyan);border-color:#3fd8ff66}.st.pa{color:var(--hot);border-color:var(--hot)}.st.dead{color:#ff6b6b;border-color:#ff6b6b88}
+.tl li.me{background:#ff8a3d14;border-radius:0 10px 10px 0}
+.tl li.me::before{background:var(--hot);border-color:var(--hot)}
+.tl li.me time,.tl li.me h3{color:var(--hot)}
+@media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr)}.tl .st{justify-self:start}}
+.bars{display:grid;gap:10px;margin:8px 0 6px}
+.bars div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bars i{display:block;height:14px;border-radius:3px;background:var(--hot)}
+.bars i.none{background:none;border:1px dashed var(--dim)}
+.bars em{font-style:normal;color:var(--dim);font-size:14px}
+.fit h4{margin:0 0 6px;font:600 15px Barlow,sans-serif;color:var(--hot)}
+.fit ul{margin:0;padding-left:18px;color:var(--dim);font-size:15px}
+.fit li{margin-bottom:6px}
+.takeaway{font-size:18px;max-width:70ch;margin:24px 0 0;padding:16px 18px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
 .note{color:var(--dim);font-size:14px;margin-top:10px}
 section{padding-top:28px;padding-bottom:28px;border-top:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
@@ -86,6 +110,48 @@ a{color:var(--cyan)}
 <p class="note">Numbers in brackets are the patent's reference numerals. The patent gives no dimensions, so proportions here are illustrative, read from Figs. 1–3.</p>
 </div>
 </main>
+
+<section id="lineage">
+<h2>Where it sits: 45 years of tool changers in orbit</h2>
+<p class="intro">Each generation caught tools in a smaller window but carried more through the joint: first a firm hold, then power and data, then fluid. The work of lining things up moved from the mechanism to the robot's cameras and control. Through all of it, the designs that lasted were the ones already fitted to the hardware in orbit.</p>
+<ol class="tl">
+<li><time>1981</time><div><h3>Shuttle arm snare</h3><p>Three wires close round a pin, then pull it tight. It catches anything inside a cylinder 20.3 cm across and 10 cm deep. A spacewalker can release the fixture if the arm fails.</p></div><span class="st fl">Flown</span></li>
+<li><time>2001</time><div><h3>Canadarm2 latching end effector</h3><p>Keeps the snare and adds latches. Still the space station's main grapple. Both of its end effectors were replaced on spacewalks in 2017 and 2018, and a software patch recovered a failed control channel on the replacement.</p></div><span class="st fl">Flown</span></li>
+<li><time>2007</time><div><h3>Orbital Express</h3><p>Six autonomous grapples, four static and two free-flying, of a target spacecraft built to be serviced. A government demonstration, not a product.</p></div><span class="st fl">Flown</span></li>
+<li><time>2008</time><div><h3>Dextre tool changer</h3><p>Jaws grip standard handles and fixtures on station equipment. It added its own family of fixtures alongside the snare rather than replacing it.</p></div><span class="st fl">Flown</span></li>
+<li><time>2020</time><div><h3>MEV-1 docks with Intelsat 901</h3><p>A servicer pushes a probe into the satellite's engine nozzle, a feature never designed for servicing. The only servicing business with repeat orders: four deals with Intelsat. It needed no tool-change interface at all.</p></div><span class="st fl">Flown</span></li>
+<li class="me"><time>2022</time><div><h3>CN115367152A (this patent)</h3><p>One lead screw closes three jaws. V-grooves align the tool, and either unit can be the active side. Filed by Harbin Institute of Technology (Shenzhen); no published load, tolerance, or vacuum test data, and no manual release named.</p></div><span class="st pa">Patent only</span></li>
+<li><time>2022</time><div><h3>iSSI</h3><p>A European androgynous coupling carrying load, power, and data. A test kit flew outside the station's Kibo module from February to December 2022.</p></div><span class="st fl">Flight demo</span></li>
+<li><time>2024</time><div><h3>OSAM-1 cancelled</h3><p>NASA's flagship servicing mission ended after its estimate rose from $626–753M to $2.1–2.17B. NASA cited the lack of a committed partner.</p></div><span class="st dead">Cancelled</span></li>
+<li><time>2024</time><div><h3>SIROM</h3><p>145 mm across, 1.85 kg. Catches within ±6 mm and passes 3 kN, 750 W, data, and fluid at 150 bar. Docked in 96 of 100 air-bearing tests within ±6 mm. Rated TRL 4 by its maker.</p></div><span class="st gr">Ground-tested</span></li>
+<li><time>2026</time><div><h3>HOTDOCK</h3><p>166 mm, 2.6 kg, 3 kN pull, and it mates active to active. An in-orbit demo was expected by mid-2026; no flight was found by December 2026.</p></div><span class="st gr">Not yet flown</span></li>
+<li><time>2026</time><div><h3>DARPA RSGS launches</h3><p>A robotic servicer with tool-changing arms launched on 21 July 2026. Demonstrations start once it reaches geostationary orbit, about a year later.</p></div><span class="st gr">In transit</span></li>
+</ol>
+
+<div class="cols">
+<div>
+<h3>The capture window shrank</h3>
+<p class="intro" style="margin-bottom:8px">Radial window the mechanism can catch, to scale.</p>
+<div class="bars">
+<div><span>Shuttle snare</span><span><i style="width:100%"></i><em>203 mm across</em></span></div>
+<div><span>SIROM</span><span><i style="width:6%"></i><em>12 mm (±6 mm)</em></span></div>
+<div><span>CN115367152A</span><span><i class="none" style="width:30%"></i><em>Not published</em></span></div>
+</div>
+<p class="intro" style="margin-top:14px">What passes through the joint grew: the snare held a payload, with 16 power and data lines on a special end effector. SIROM carries load, power, data, and fluid. CN115367152A carries load and a serial data link.</p>
+</div>
+<div class="fit">
+<h3>Where CN115367152A fits</h3>
+<h4>Inherits</h4>
+<ul><li>Three-point closure, as in the Shuttle snare</li><li>Tapered pins for final alignment</li><li>Either side can be active, as in iSSI and HOTDOCK</li><li>Electrical pass-through</li></ul>
+<h4>New</h4>
+<ul><li>One cheap lead screw drives all three jaws through a linkage</li></ul>
+<h4>Unproven</h4>
+<ul><li>Load, tolerance, and vacuum test data</li><li>Whether the screw stays locked in vacuum, where friction is very low</li><li>How a jammed tool is freed (see step 6)</li></ul>
+</div>
+</div>
+<p class="takeaway">The mechanism has rarely been the limit. What decided each winner was whether a programme with hardware in orbit built it in. CN115367152A's future depends less on its three jaws than on whether a fleet, such as China's station or a servicing programme, adopts its flange.</p>
+<p class="note">Sources: <a href="https://doi.org/10.1146/annurev-control-042920-011106">Henshaw et al. 2022</a>, <a href="https://ntrs.nasa.gov/api/citations/20110015563/downloads/20110015563.pdf">Jorgensen &amp; Bains 2011</a>, <a href="https://www.nasa.gov/blogs/stationreport/2018/01/23/iss-daily-summary-report-1-23-2018">NASA ISS report, Jan 2018</a>, <a href="https://www.intelsat.com/?p=13534">Intelsat</a>, <a href="https://www.satellitetoday.com/technology/2023/06/20/intelsat-orders-fourth-satellite-extension-mission-from-northrop-grumman">Via Satellite</a>, <a href="https://spacenews.com/?p=124729">SpaceNews (iSSI)</a>, <a href="https://oig.nasa.gov/wp-content/uploads/2023/10/ig-24-002.pdf">NASA OIG</a>, <a href="https://www.nasa.gov/missions/update-on-status-of-nasas-osam-1-project/">NASA (OSAM-1)</a>, <a href="https://www.group.sener/wp-content/uploads/2023/11/2026_SIROM-Brochure.pdf">SENER brochure</a>, <a href="https://indico.esa.int/event/516/contributions/9972/attachments/6269/10775/CSD2024_Lazaro_SIROMLATESTDEVELOPMENTS.pdf">SENER test slides</a>, <a href="https://www.spaceapplications.com/wp-content/uploads/2019/05/Product-Sheet_-HOTDOCK.pdf">HOTDOCK sheet</a>, <a href="https://www.darpa.mil/news/2026/robotic-servicing-of-geosynchronous-satellites-lifts-off">DARPA</a>. Each was checked against its primary source in a research briefing on 2026-12-16.</p>
+</section>
 
 <section>
 <h2>The core mechanism in one line</h2>
@@ -128,7 +194,9 @@ const STEPS=[
 {t:12,n:'5. Release',d:'To change tools, the motor runs in reverse. The slider rises, the jaws swing open, and the tool lifts free. The arm can then pick up the next one.'},
 {t:16,n:'6. Failure: stuck half-closed',d:'This step is not in the patent; it shows a failure case the patent leaves open. Here the drive loses power partway through closing, so the tool is caught but not seated. The lock switch is never reached, so the controller can’t tell a jam from a slow close. Two questions follow. What holds the jaws now? Only friction in the lead screw, while the preload springs keep pushing back, and in vacuum, dry lubricants such as MoS₂ can run near a friction coefficient of 0.01. How is the tool freed? The patent names no manual or spacewalk release; the Shuttle arm’s grapple fixture had one. The jaws creeping open here are illustrative, not a measured result.'}];
 const T=24,$=i=>document.getElementById(i);
-$('steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><strong>${s.n}</strong><span>${s.d}</span></button></li>`).join('');
+$('steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><strong>${s.n}</strong><span>${s.d}</span><i class="bar"></i></button></li>`).join('');
+// pacing: each step lasts long enough to read its text (~210 words a minute), and never runs faster than SPEED
+const SPEED=.75,READ=STEPS.map(s=>s.d.split(/\s+/).length/3.5+2);
 const stepBtns=[...document.querySelectorAll('#steps button')];
 const view=$('view');
 let renderer;
@@ -256,15 +324,16 @@ const lbEls=[...document.querySelectorAll('.lb')];
 
 // ===== state =====
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let t=0,playing=!reduce.matches,stage=-1;
+let t=0,playing=!reduce.matches,stage=-1,hold=0,clk=0;
 if(reduce.matches)t=9;
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const lerp=(a,b,k)=>a+(b-a)*k;
 function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';$('play').setAttribute('aria-label',p?'Pause':'Play')}
 setPlay(playing);
 $('play').onclick=()=>setPlay(!playing);
-$('scrub').oninput=e=>{t=+e.target.value;setPlay(false)};
-stepBtns.forEach(b=>b.onclick=()=>{t=STEPS[b.dataset.i].t+.01;pose()});
+$('scrub').oninput=e=>{t=+e.target.value;hold=0;setPlay(false)};
+stepBtns.forEach(b=>b.onclick=()=>{t=STEPS[b.dataset.i].t+.01;hold=0;pose()});
+const stepOf=x=>{let s=0;STEPS.forEach((p,i)=>{if(x>=p.t)s=i});return s};
 $('cut').onchange=e=>{sleeveM.opacity=e.target.checked?.28:1;sleeveM.depthWrite=!e.target.checked};
 $('lbls').onchange=e=>$('labels').style.display=e.target.checked?'':'none';
 reduce.addEventListener?.('change',e=>setPlay(!e.matches));
@@ -295,10 +364,10 @@ function pose(){
  jaws.forEach((j,i)=>{j.piv.rotation.z=th;j.root.updateMatrixWorld(true);
   const a=j.tip.getWorldPosition(new THREE.Vector3()),b=polar(1.2,j.a,sy+.06);between(links[i],b,a)});
  motorM.emissive.set(stall?0xff3030:0xff8a3d);
- motorM.emissiveIntensity=moving?.9:(stall?.45+.4*Math.sin(t*7):0);
+ motorM.emissiveIntensity=moving?.9:(stall?.45+.4*Math.sin(clk*7):0);
  swM.color.set(locked?0x1f6b3a:0x552222);swM.emissive.set(locked?0x4be38a:0xaa1a1a);
  plugA.emissiveIntensity=plugB.emissiveIntensity=el*1.4;
- pulses.forEach((p,i)=>{const u=((t*.45+i/pulses.length)%1);p.position.copy(path.getPointAt(u));p.material.opacity=el;p.visible=el>.02});
+ pulses.forEach((p,i)=>{const u=((clk*.35+i/pulses.length)%1);p.position.copy(path.getPointAt(u));p.material.opacity=el;p.visible=el>.02});
  $('mot').textContent=stall?(creep?'Drive failed · jaws creeping open':'Drive failed mid-stroke'):moving?(t<10||F?'Motor: closing':'Motor: opening'):(locked?'Motor: holding':'Motor idle');
  $('mot').classList.toggle('on',moving);$('mot').classList.toggle('fault',stall);
  $('sw').textContent=locked?'Lock switch closed':(stall?'Lock switch never reached':'Lock switch open');
@@ -313,7 +382,13 @@ const ro=new ResizeObserver(size);ro.observe(view);size();
 let last=performance.now();
 function frame(now){
  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
- if(playing){t+=dt;if(t>=T){t-=T;view.classList.remove('fade');void view.offsetWidth;view.classList.add('fade')}}
+ clk+=dt;
+ const si=stepOf(t),st0=STEPS[si].t,end=si+1<STEPS.length?STEPS[si+1].t:T,need=Math.max((end-st0)/SPEED,READ[si]);
+ if(playing){
+  hold+=dt;t+=dt*(end-st0)/need;           // each step stretched to its reading time
+  if(t>=end){hold=0;t=end;if(t>=T){t=0;view.classList.remove('fade');void view.offsetWidth;view.classList.add('fade')}}
+ }
+ const bar=stepBtns[si].querySelector('.bar');if(bar)bar.style.backgroundSize=Math.min(100,(t-st0)/(end-st0)*100)+'% 100%,auto';
  pose();ctrl.update();renderer.render(scene,cam);
  const w=view.clientWidth,h=view.clientHeight;
  // leader-line layout: labels stack in edge columns, a line runs to each part
