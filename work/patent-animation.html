@@ -31,6 +31,10 @@ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;p
 #hud{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 .pill{font:600 13px/1 Barlow,sans-serif;padding:7px 10px;border-radius:99px;background:#000a;border:1px solid var(--line)}
 #sw.on{color:var(--ok);border-color:var(--ok)}#link.on{color:var(--cyan);border-color:var(--cyan)}#mot.on{color:var(--hot);border-color:var(--hot)}
+.pill.fault{color:#ff6b6b;border-color:#ff6b6b}
+.lb.warn{border-color:#ff6b6b;color:#ffd6d6}
+#view.fade canvas{animation:fd .8s ease-out}@keyframes fd{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#view.fade canvas{animation:none}}
 #ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 button{font:600 15px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
 button:hover{border-color:var(--dim)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -72,7 +76,7 @@ a{color:var(--cyan)}
 </div>
 <div id="ctl">
 <button id="play" aria-label="Pause">Pause</button>
-<input id="scrub" type="range" min="0" max="16" step="0.01" value="0" aria-label="Animation time">
+<input id="scrub" type="range" min="0" max="24" step="0.01" value="0" aria-label="Animation time">
 <label><input type="checkbox" id="lbls" checked> Labels</label>
 <label><input type="checkbox" id="cut" checked> Cutaway</label>
 </div>
@@ -121,8 +125,9 @@ const STEPS=[
 {t:3.5,n:'2. Clamp and self-align',d:'The drive motor (1-4) turns the lead screw (1-15). The T-nut (1-14) runs down the thread and takes the jaw-drive slider (1-16) down the slide rods (1-17). The slider is hinged to all three jaws (1-9), so they swing inward together. As they close, they ride into the V-shaped guide grooves (2-1), which turn the tool square and centre it. Tapered locating pins drop into their grooves. Preload springs (1-18) keep the contact soft.'},
 {t:7.8,n:'3. Lock',d:'At the bottom of the rods, a metal contact on the slider touches the lock-detection switch (1-5). The switch tells the motor to stop and hold. The mechanical connection is made.'},
 {t:8.8,n:'4. Connect',d:'The electrical interfaces (1-20 and 2-2) are now mated. A serial link carries motor and sensor commands and data across the joint, so the arm can run the tool.'},
-{t:12,n:'5. Release',d:'To change tools, the motor runs in reverse. The slider rises, the jaws swing open, and the tool lifts free. The arm can then pick up the next one.'}];
-const T=16,$=i=>document.getElementById(i);
+{t:12,n:'5. Release',d:'To change tools, the motor runs in reverse. The slider rises, the jaws swing open, and the tool lifts free. The arm can then pick up the next one.'},
+{t:16,n:'6. Failure: stuck half-closed',d:'This step is not in the patent; it shows a failure case the patent leaves open. Here the drive loses power partway through closing, so the tool is caught but not seated. The lock switch is never reached, so the controller can’t tell a jam from a slow close. Two questions follow. What holds the jaws now? Only friction in the lead screw, while the preload springs keep pushing back, and in vacuum, dry lubricants such as MoS₂ can run near a friction coefficient of 0.01. How is the tool freed? The patent names no manual or spacewalk release; the Shuttle arm’s grapple fixture had one. The jaws creeping open here are illustrative, not a measured result.'}];
+const T=24,$=i=>document.getElementById(i);
 $('steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><strong>${s.n}</strong><span>${s.d}</span></button></li>`).join('');
 const stepBtns=[...document.querySelectorAll('#steps button')];
 const view=$('view');
@@ -239,8 +244,13 @@ const L=[
 ['Locating pin','1-21',()=>A.localToWorld(W.copy(polar(.95,60*D,1.7))),[0]],
 ['Electrical interface','1-20 / 2-2',()=>A.localToWorld(W.copy(polar(.9,180*D,1.45))),[0,3]],
 ['Bottom flange to arm','1-1',()=>W.set(1.2,-3.25,0),[0]],
-['End tool (camera)','',()=>P.localToWorld(W.set(.2,2.5,0)),[0,3,4]]];
-$('labels').innerHTML='<svg id="lines" aria-hidden="true"></svg>'+L.map(l=>`<div class="lb">${l[0]}${l[1]?`<b>${l[1]}</b>`:''}</div>`).join('');
+['End tool (camera)','',()=>P.localToWorld(W.set(.2,2.5,0)),[0,3,4]],
+['Tool caught, not seated','',()=>P.localToWorld(W.set(.2,2.5,0)),[5],1],
+['Drive failed mid-stroke','1-4',()=>motor.getWorldPosition(W).add(new THREE.Vector3(.6,0,.3)),[5],1],
+['Springs push back on the screw','1-18',()=>springs[1].getWorldPosition(W).add(new THREE.Vector3(0,.25,0)),[5],1],
+['Lock switch never reached','1-5',()=>sw.getWorldPosition(W),[5],1],
+['Not in patent: manual release','',()=>jaws[0].piv.localToWorld(W.set(0,.1,0)),[5],1]];
+$('labels').innerHTML='<svg id="lines" aria-hidden="true"></svg>'+L.map(l=>`<div class="lb${l[4]?' warn':''}">${l[0]}${l[1]?`<b>${l[1]}</b>`:''}</div>`).join('');
 const svgL=$('lines');
 const lbEls=[...document.querySelectorAll('.lb')];
 
@@ -260,28 +270,39 @@ $('lbls').onchange=e=>$('labels').style.display=e.target.checked?'':'none';
 reduce.addEventListener?.('change',e=>setPlay(!e.matches));
 
 function pose(){
- const c=ss(3.6,7.6,t)*(1-ss(12,14.4,t));            // closure 0..1
+ // two runs: nominal (0–16 s), then a failure case (16–24 s) where the drive dies mid-stroke
+ const F=t>=16,u=t-16;
+ let c,ap,al,y,moving,locked,el,stall=false,creep=false;
+ if(!F){
+  c=ss(3.6,7.6,t)*(1-ss(12,14.4,t));                 // closure 0..1
+  ap=ss(0,3.4,t);al=ss(4.4,7.3,t);const rl=ss(12.6,14.6,t),lv=ss(14.4,16,t);
+  y=lerp(6.7,1.75,ap);y=lerp(y,1.37,al)+rl*.4+lv*5;
+  moving=(t>3.6&&t<7.6)||(t>12&&t<14.4);locked=t>=7.7&&t<12;el=ss(8.2,8.8,t)*(1-ss(11.8,12.2,t));
+ }else{
+  c=.55*ss(2.6,4.6,u)-.2*ss(5.2,7.8,u);               // stops at 55%, then creeps back
+  ap=ss(0,2.4,u);al=.55*ss(3.2,4.6,u);
+  y=lerp(6.7,1.75,ap);y=lerp(y,1.37,al)+.12*ss(5.2,7.8,u);
+  moving=u>2.6&&u<4.6;stall=u>=4.6;creep=u>5.2;locked=false;el=0;
+ }
  const sy=lerp(.9,-.5,c);
  slider.position.y=sy;
  screw.rotation.y=-(.9-sy)*22;
  const th=-.42*(1-c);
  springs.forEach(s=>s.scale.y=Math.max(.05,sy-.06+.9));
  // passive
- const ap=ss(0,3.4,t),al=ss(4.4,7.3,t),rl=ss(12.6,14.6,t),lv=ss(14.4,16,t);
- let y=lerp(6.7,1.75,ap);y=lerp(y,1.37,al)+rl*.4+lv*5;
  P.position.set(.3*(1-al),y,.15*(1-al));P.rotation.y=.24*(1-al);
  A.updateMatrixWorld(true);
  jaws.forEach((j,i)=>{j.piv.rotation.z=th;j.root.updateMatrixWorld(true);
   const a=j.tip.getWorldPosition(new THREE.Vector3()),b=polar(1.2,j.a,sy+.06);between(links[i],b,a)});
- const moving=(t>3.6&&t<7.6)||(t>12&&t<14.4);
- const locked=t>=7.7&&t<12;
- motorM.emissiveIntensity=moving?.9:0;
+ motorM.emissive.set(stall?0xff3030:0xff8a3d);
+ motorM.emissiveIntensity=moving?.9:(stall?.45+.4*Math.sin(t*7):0);
  swM.color.set(locked?0x1f6b3a:0x552222);swM.emissive.set(locked?0x4be38a:0xaa1a1a);
- const el=ss(8.2,8.8,t)*(1-ss(11.8,12.2,t));
  plugA.emissiveIntensity=plugB.emissiveIntensity=el*1.4;
  pulses.forEach((p,i)=>{const u=((t*.45+i/pulses.length)%1);p.position.copy(path.getPointAt(u));p.material.opacity=el;p.visible=el>.02});
- $('mot').textContent=moving?(t<10?'Motor: closing':'Motor: opening'):(locked?'Motor: holding':'Motor idle');$('mot').classList.toggle('on',moving);
- $('sw').textContent=locked?'Lock switch closed':'Lock switch open';$('sw').classList.toggle('on',locked);
+ $('mot').textContent=stall?(creep?'Drive failed · jaws creeping open':'Drive failed mid-stroke'):moving?(t<10||F?'Motor: closing':'Motor: opening'):(locked?'Motor: holding':'Motor idle');
+ $('mot').classList.toggle('on',moving);$('mot').classList.toggle('fault',stall);
+ $('sw').textContent=locked?'Lock switch closed':(stall?'Lock switch never reached':'Lock switch open');
+ $('sw').classList.toggle('on',locked);$('sw').classList.toggle('fault',stall);
  $('link').textContent=el>.5?'Electrical: serial link up':'Electrical: open';$('link').classList.toggle('on',el>.5);
  let s=0;STEPS.forEach((x,i)=>{if(t>=x.t)s=i});
  if(s!==stage){stage=s;stepBtns.forEach((b,i)=>b.setAttribute('aria-current',i===s?'step':'false'))}
@@ -292,7 +313,7 @@ const ro=new ResizeObserver(size);ro.observe(view);size();
 let last=performance.now();
 function frame(now){
  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
- if(playing){t=(t+dt)%T}
+ if(playing){t+=dt;if(t>=T){t-=T;view.classList.remove('fade');void view.offsetWidth;view.classList.add('fade')}}
  pose();ctrl.update();renderer.render(scene,cam);
  const w=view.clientWidth,h=view.clientHeight;
  // leader-line layout: labels stack in edge columns, a line runs to each part
