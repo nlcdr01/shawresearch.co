@@ -17,7 +17,7 @@ header,main,section{max-width:1240px;margin:0 auto;padding:0 20px}
 header{padding-top:28px;padding-bottom:24px}
 h1{font:700 clamp(30px,4.4vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 8px}
 h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
-header p{margin:0;color:var(--dim);max-width:70ch}
+header p{margin:0;color:var(--dim)}
 main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding-bottom:28px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 #view{position:relative;height:min(72vh,640px);min-height:380px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#14204a,#05070f 70%)}
@@ -81,6 +81,10 @@ ol button[aria-current=step] .bar{display:block}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font-size:13px;line-height:1;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
 .card ul{margin:0;padding-left:18px;color:var(--dim);font-size:15px;display:grid;gap:6px}
+.card.full{grid-column:1/-1}
+.card .body{margin:0;color:var(--dim);font-size:16px;max-width:80ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+@media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}}
 .takeaway{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 20px}
 .takeaway h4{margin:0;flex:0 0 auto}
 .takeaway p{margin:0;flex:1 1 420px;font-size:18px;line-height:1.5;max-width:80ch}
@@ -106,9 +110,9 @@ a{color:var(--cyan)}
 <h1>Three jaws, one screw: how a robot arm swaps tools in orbit</h1>
 <p>Patent CN115367152A from Harbin Institute of Technology (Shenzhen). One motor drives a lead screw, which pulls three hinged jaws shut. V-shaped grooves square the tool up as the jaws close, and a switch tells the motor when it's locked. Drag to orbit the model, and scroll to zoom.</p>
 <div class="why">
-<p>Simple jobs are hard in orbit. Astronauts work in pressurised gloves that tire the hands, every tool has to be tethered so it can't drift away, and each spacewalk needs long preparation and carries real risk. So robots take on more of the work, and a robot arm is only as useful as the tools it can pick up.</p>
+<p>Simple jobs are hard in orbit. Astronauts work in pressurized gloves that tire the hands, every tool has to be tethered so it can't drift away, and each spacewalk needs long preparation and carries real risk. So robots take on more of the work, and a robot arm is only as useful as the tools it can pick up.</p>
 <ul class="uses">
-<li><b>Swap tools</b>One arm changes between a gripper, a wrench, a camera, and a refuelling nozzle, instead of a separate arm for each job. Every change is a dock and an undock, so the coupling has to work every time, for years.</li>
+<li><b>Swap tools</b>One arm changes between a gripper, a wrench, a camera, and a refueling nozzle, instead of a separate arm for each job. Every change is a dock and an undock, so the coupling has to work every time, for years.</li>
 <li><b>Service satellites</b>Repair, refuel, or upgrade spacecraft that would otherwise be written off when a part fails or the fuel runs out.</li>
 <li><b>Clear space junk</b>Dead satellites and spent rocket stages were never built to be grabbed: they have no handles, and many tumble. The first commercial servicer, MEV-1, docked by pushing a probe into a satellite's engine nozzle because nothing better existed. If new spacecraft carry a standard coupling like this one, a servicer can latch on and tow them clear at the end of their lives.</li>
 </ul>
@@ -138,7 +142,7 @@ a{color:var(--cyan)}
 <h2>Where it sits: 45 years of tool changers in orbit</h2>
 <p class="intro">Each generation caught tools in a smaller window but carried more through the joint: first a firm hold, then power and data, then fluid. The work of lining things up moved from the mechanism to the robot's cameras and control. Through all of it, the designs that lasted were the ones already fitted to the hardware in orbit.</p>
 <ol class="tl">
-<li><time>1981</time><div><h3>Shuttle arm snare</h3><p>Three wires close round a pin, then pull it tight. It catches anything inside a cylinder 20.3 cm across and 10 cm deep. A spacewalker can release the fixture if the arm fails.</p></div><span class="st fl">Flown</span></li>
+<li><time>1981</time><div><h3>Shuttle arm snare</h3><p>Three wires close around a pin, then pull it tight. It catches anything inside a cylinder 20.3 cm across and 10 cm deep. A spacewalker can release the fixture if the arm fails.</p></div><span class="st fl">Flown</span></li>
 <li><time>2001</time><div><h3>Canadarm2 latching end effector</h3><p>Keeps the snare and adds latches. Still the space station's main grapple. Both of its end effectors were replaced on spacewalks in 2017 and 2018, and a software patch recovered a failed control channel on the replacement.</p></div><span class="st fl">Flown</span></li>
 <li><time>2007</time><div><h3>Orbital Express</h3><p>Six autonomous grapples, four static and two free-flying, of a target spacecraft built to be serviced. A government demonstration, not a product.</p></div><span class="st fl">Flown</span></li>
 <li><time>2008</time><div><h3>Dextre tool changer</h3><p>Jaws grip standard handles and fixtures on station equipment. It added its own family of fixtures alongside the snare rather than replacing it.</p></div><span class="st fl">Flown</span></li>
@@ -148,7 +152,7 @@ a{color:var(--cyan)}
 <li><time>2024</time><div><h3>OSAM-1 cancelled</h3><p>NASA's flagship servicing mission ended after its estimate rose from $626–753M to $2.1–2.17B. NASA cited the lack of a committed partner.</p></div><span class="st dead">Cancelled</span></li>
 <li><time>2024</time><div><h3>SIROM</h3><p>145 mm across, 1.85 kg. Catches within ±6 mm and passes 3 kN, 750 W, data, and fluid at 150 bar. Docked in 96 of 100 air-bearing tests within ±6 mm. Rated TRL 4 by its maker.</p></div><span class="st gr">Ground-tested</span></li>
 <li><time>2026</time><div><h3>HOTDOCK</h3><p>166 mm, 2.6 kg, 3 kN pull, and it mates active to active. An in-orbit demo was expected by mid-2026; no flight was found by December 2026.</p></div><span class="st gr">Not yet flown</span></li>
-<li><time>2026</time><div><h3>DARPA RSGS launches</h3><p>A robotic servicer with tool-changing arms launched on 21 July 2026. Demonstrations start once it reaches geostationary orbit, about a year later.</p></div><span class="st gr">In transit</span></li>
+<li><time>2026</time><div><h3>DARPA RSGS launches</h3><p>A robotic servicer with tool-changing arms launched on July 21, 2026. Demonstrations start once it reaches geostationary orbit, about a year later.</p></div><span class="st gr">In transit</span></li>
 </ol>
 
 <div class="sum">
@@ -180,7 +184,22 @@ a{color:var(--cyan)}
 <div class="block"><h4>Unproven</h4>
 <ul><li>Load, tolerance, and vacuum test data</li><li>Whether the screw stays locked in vacuum, where friction is very low</li><li>How a jammed tool is freed (see step 6)</li></ul></div>
 </article>
-<div class="card takeaway"><h4>The takeaway</h4><p>The mechanism has rarely been the limit. What decided each winner was whether a programme with hardware in orbit built it in. CN115367152A's future depends less on its three jaws than on whether a fleet, such as China's station or a servicing programme, adopts its flange.</p></div>
+<article class="card full" id="physical-ai">
+<div><h3>Could physical AI fix the failure?</h3><p class="sub">Step 6 is partly a sensing problem. A limit switch only knows “locked” or “not locked.”</p></div>
+<div class="block">
+<h4>The opportunity</h4>
+<p class="body">Physical AI could close that gap. A learned policy that reads motor current, jaw position, and camera images, much as a technician works by feel, could tell a jam from a slow close, back off, reseat the tool, and try again. It could also flag a coupling whose motor current is drifting long before it fails.</p>
+</div>
+<div class="block pair">
+<div><h4>The sim-to-real gap</h4><p class="body">Policies like this are trained mostly in simulation, and orbit is hard to simulate. Friction in vacuum, contacts that cold-weld, parts that distort as they heat and cool, and a long arm that flexes are all poorly modeled. A policy that has only seen a simulator's version of them can act confidently and wrongly, and there is little flight data to correct it.</p></div>
+<div><h4>Random actions in space</h4><p class="body">Learning by trial and error means trying things that might fail. On the ground, a bad grasp costs a reset. In orbit, it can jam a coupling for good, set a client satellite spinning, or break off fragments, creating the debris the system was meant to clear. And there is no one nearby to step in.</p></div>
+</div>
+<div class="block">
+<h4>What that means in practice</h4>
+<p class="body">Do the learning on the ground and in simulation, and let the policy act in orbit only inside hard limits: force and torque caps, keep-out zones, and a verified fallback or a human able to stop it. Log every recovery, so each one makes the next model better.</p>
+</div>
+</article>
+<div class="card takeaway"><h4>The takeaway</h4><p>The mechanism has rarely been the limit. What decided each winner was whether a program with hardware in orbit built it in. CN115367152A's future depends less on its three jaws than on whether a fleet, such as China's station or a servicing program, adopts its flange.</p></div>
 </div>
 <p class="note">Sources: <a href="https://doi.org/10.1146/annurev-control-042920-011106">Henshaw et al. 2022</a>, <a href="https://ntrs.nasa.gov/api/citations/20110015563/downloads/20110015563.pdf">Jorgensen &amp; Bains 2011</a>, <a href="https://www.nasa.gov/blogs/stationreport/2018/01/23/iss-daily-summary-report-1-23-2018">NASA ISS report, Jan 2018</a>, <a href="https://www.intelsat.com/?p=13534">Intelsat</a>, <a href="https://www.satellitetoday.com/technology/2023/06/20/intelsat-orders-fourth-satellite-extension-mission-from-northrop-grumman">Via Satellite</a>, <a href="https://spacenews.com/?p=124729">SpaceNews (iSSI)</a>, <a href="https://oig.nasa.gov/wp-content/uploads/2023/10/ig-24-002.pdf">NASA OIG</a>, <a href="https://www.nasa.gov/missions/update-on-status-of-nasas-osam-1-project/">NASA (OSAM-1)</a>, <a href="https://www.group.sener/wp-content/uploads/2023/11/2026_SIROM-Brochure.pdf">SENER brochure</a>, <a href="https://indico.esa.int/event/516/contributions/9972/attachments/6269/10775/CSD2024_Lazaro_SIROMLATESTDEVELOPMENTS.pdf">SENER test slides</a>, <a href="https://www.spaceapplications.com/wp-content/uploads/2019/05/Product-Sheet_-HOTDOCK.pdf">HOTDOCK sheet</a>, <a href="https://www.darpa.mil/news/2026/robotic-servicing-of-geosynchronous-satellites-lifts-off">DARPA</a>. Each was checked against its primary source in a research briefing on 2026-12-16.</p>
 </section>
@@ -220,11 +239,11 @@ a{color:var(--cyan)}
 {
 const STEPS=[
 {t:0,n:'1. Approach',d:'The arm brings the active end (1) up to the tool’s passive end (2) with the jaws open. The two don’t need to line up: here the tool is 14° off and shifted to one side.'},
-{t:3.5,n:'2. Clamp and self-align',d:'The drive motor (1-4) turns the lead screw (1-15). The T-nut (1-14) runs down the thread and takes the jaw-drive slider (1-16) down the slide rods (1-17). The slider is hinged to all three jaws (1-9), so they swing inward together. As they close, they ride into the V-shaped guide grooves (2-1), which turn the tool square and centre it. Tapered locating pins drop into their grooves. Preload springs (1-18) keep the contact soft.'},
+{t:3.5,n:'2. Clamp and self-align',d:'The drive motor (1-4) turns the lead screw (1-15). The T-nut (1-14) runs down the thread and takes the jaw-drive slider (1-16) down the slide rods (1-17). The slider is hinged to all three jaws (1-9), so they swing inward together. As they close, they ride into the V-shaped guide grooves (2-1), which turn the tool square and center it. Tapered locating pins drop into their grooves. Preload springs (1-18) keep the contact soft.'},
 {t:7.8,n:'3. Lock',d:'At the bottom of the rods, a metal contact on the slider touches the lock-detection switch (1-5). The switch tells the motor to stop and hold. The mechanical connection is made.'},
 {t:8.8,n:'4. Connect',d:'The electrical interfaces (1-20 and 2-2) are now mated. A serial link carries motor and sensor commands and data across the joint, so the arm can run the tool.'},
 {t:12,n:'5. Release',d:'To change tools, the motor runs in reverse. The slider rises, the jaws swing open, and the tool lifts free. The arm can then pick up the next one.'},
-{t:16,n:'6. Failure: stuck half-closed',d:'This step is not in the patent; it shows a failure case the patent leaves open. Here the drive loses power partway through closing, so the tool is caught but not seated. The lock switch is never reached, so the controller can’t tell a jam from a slow close. Two questions follow. What holds the jaws now? Only friction in the lead screw, while the preload springs keep pushing back, and in vacuum, dry lubricants such as MoS₂ can run near a friction coefficient of 0.01. How is the tool freed? The patent names no manual or spacewalk release; the Shuttle arm’s grapple fixture had one. The jaws creeping open here are illustrative, not a measured result.'}];
+{t:16,n:'6. Failure: stuck half-closed',d:'This step is not in the patent; it shows a failure case the patent leaves open. Here the drive loses power partway through closing, so the tool is caught but not seated. The lock switch is never reached, so the controller can’t tell a jam from a slow close. Two questions follow. What holds the jaws now? Only friction in the lead screw, while the preload springs keep pushing back, and in vacuum, dry lubricants such as MoS₂ can run near a friction coefficient of 0.01. How is the tool freed? The patent names no manual or spacewalk release; the Shuttle arm’s grapple fixture had one. The jaws creeping open here are illustrative, not a measured result. Physical AI could turn this from a stuck tool into a recovered one; see “Could physical AI fix the failure?” below the timeline.'}];
 const T=24,$=i=>document.getElementById(i);
 $('steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}"><strong>${s.n}</strong><span>${s.d}</span><i class="bar"></i></button></li>`).join('');
 // pacing: each step lasts long enough to read its text (~210 words a minute), and never runs faster than SPEED
