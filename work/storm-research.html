@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STORM research: verified, multi-perspective briefings · Angus Shaw</title>
+<meta name="description" content="A research method that runs a panel of expert lenses, maps where they disagree, then checks every citation against its primary source before anyone reads the briefing.">
+<link rel="canonical" href="https://shawresearch.co/work/storm-research.html">
+<link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../static/site.css">
+<style>
+.flow { overflow-x: auto; margin: 6px 0 0; }
+.flow svg { display: block; width: 100%; min-width: 660px; height: auto; }
+.flow .box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.flow .box.fwd { stroke: var(--beam); }
+.flow .box.bwd { stroke: var(--ink); }
+.flow .box.end { fill: var(--accent-soft); stroke: var(--beam); }
+.flow .t { font: 600 15px var(--font-body); fill: var(--ink); }
+.flow .s { font: 400 12.5px var(--font-body); fill: var(--muted); }
+.flow .lane-t { font: 500 11px var(--font-data); letter-spacing: .09em; fill: var(--muted); }
+.flow .ar { fill: none; stroke: var(--beam); stroke-width: 2; }
+.flow .ar.b { stroke: var(--ink); }
+.flow .ar.loop { stroke-dasharray: 5 4; }
+.flow .hd { fill: var(--beam); }
+.flow .hd.b { fill: var(--ink); }
+.flow .dot { fill: var(--beam); }
+.flow .dot.new { fill: none; stroke: var(--beam); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.flow .dn { font: 500 10px var(--font-data); fill: var(--surface); }
+.flow .dn.new { fill: var(--accent); }
+.flow .note { font: italic 400 13px var(--font-display); fill: var(--accent); }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 70ch; }
+.runs { display: grid; gap: 0; margin: 4px 0 0; }
+.run { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.run h4 { margin: 0; font: 600 15px/1.35 var(--font-body); }
+.run h4 small { display: block; font: 500 11px/1.6 var(--font-data); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-top: 4px; }
+.run p { margin: 0; }
+@media (max-width: 720px) { .run { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Angus Shaw<small>SHAW RESEARCH</small></a>
+  <nav class="nav" aria-label="Site">
+    <a href="../index.html">About</a>
+    <a href="../delivery.html">Delivery</a>
+    <a href="../cv.html">CV</a>
+    <a href="../work.html" aria-current="page">Work</a>
+    <a href="../writing.html">Writing</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<div class="page-head">
+  <div class="crumb"><a href="../work.html">Work</a> / STORM research</div>
+  <h1>A panel of experts who disagree, then a checker who trusts none of them.</h1>
+  <p class="sub">STORM research turns one question into a briefing written from several expert viewpoints, in which every citation has been checked against its primary source before I read it. It is the vendor-selection and business-case discipline I used at DNV, rebuilt with AI.</p>
+  <p class="meta mono">In use since July 2026 · The name nods to <a href="https://github.com/stanford-oval/storm">Stanford's STORM</a>, which also writes from simulated perspectives</p>
+</div>
+
+<section class="sec">
+  <div class="label">Result</div>
+  <div>
+    <div class="stats">
+      <div class="stat"><b>89</b><span>briefings written since July 2026, on carbon removal, markets, companies, engineering, and El Niño response</span></div>
+      <div class="stat"><b>2,076</b><span>citations checked against their primary sources, in the 65 briefings that carry a full tally</span></div>
+      <div class="stat"><b>30</b><span>fabricated citations caught and removed before anyone read them, across 14 briefings</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label">The problem</div>
+  <div class="prose">
+    <p>AI research reads well. It is fluent, confident, and well formatted, and that is the danger. A single model gives you a single point of view, and its citations look real whether or not they are. In this method's own checks, <strong>44% of citations needed a correction</strong>: a wrong year, a wrong figure, or a source that said something milder than the draft claimed. About one in seventy did not exist at all.</p>
+    <p>A decision-maker can't sign off on a briefing like that. Before they can act on research, they need to know three things: which views were considered, where those views disagree, and which claims will hold up if someone checks.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label">How it works<span>Two paths</span></div>
+  <div>
+    <figure class="flow">
+      <svg viewBox="0 0 960 384" role="img" aria-labelledby="flow-t flow-d">
+        <title id="flow-t">The forward research path and the backward verification path</title>
+        <desc id="flow-d">Forward path, left to right: scope the question and the reader, run the expert lenses in parallel, map the contradictions, and write the draft. A dashed loop runs from the contradiction map back to the lenses: the blind spot no lens covered becomes the sixth or seventh lens. Backward path, right to left: adversarial review of the draft, every citation checked against its primary source, each claim confirmed, corrected, demoted, or cut, and a briefing a person can sign.</desc>
+        <defs>
+          <marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd" d="M0 0 10 5 0 10z"/></marker>
+          <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd b" d="M0 0 10 5 0 10z"/></marker>
+        </defs>
+
+        <text class="lane-t" x="10" y="72">FORWARD · RESEARCH →</text>
+        <text class="lane-t" x="10" y="376">← BACKWARD · VERIFICATION</text>
+
+        <!-- forward row -->
+        <rect class="box fwd" x="10" y="88" width="190" height="96" rx="8"/>
+        <text class="t" x="26" y="118">1 · Scope</text>
+        <text class="s" x="26" y="142">The question, and who</text>
+        <text class="s" x="26" y="160">will act on the answer</text>
+
+        <rect class="box fwd" x="256" y="88" width="210" height="96" rx="8"/>
+        <text class="t" x="272" y="118">2 · Expert lenses</text>
+        <text class="s" x="272" y="140">Run in parallel; each does</text>
+        <text class="s" x="272" y="157">its own web research</text>
+        <g transform="translate(276 172)">
+          <circle class="dot" cx="0" cy="0" r="7"/><circle class="dot" cx="20" cy="0" r="7"/><circle class="dot" cx="40" cy="0" r="7"/><circle class="dot" cx="60" cy="0" r="7"/><circle class="dot" cx="80" cy="0" r="7"/>
+          <circle class="dot new" cx="108" cy="0" r="7"/><circle class="dot new" cx="128" cy="0" r="7"/>
+          <text class="dn new" x="105" y="3.5">6</text><text class="dn new" x="125" y="3.5">7</text>
+        </g>
+
+        <rect class="box fwd" x="522" y="88" width="190" height="96" rx="8"/>
+        <text class="t" x="538" y="118">3 · Contradictions</text>
+        <text class="s" x="538" y="142">Where lenses clash, what</text>
+        <text class="s" x="538" y="160">all agree on, what none saw</text>
+
+        <rect class="box fwd" x="760" y="88" width="190" height="96" rx="8"/>
+        <text class="t" x="776" y="118">4 · Draft</text>
+        <text class="s" x="776" y="142">Findings ranked by the</text>
+        <text class="s" x="776" y="160">strength of their evidence</text>
+
+        <path class="ar" d="M200 136H250" marker-end="url(#af)"/>
+        <path class="ar" d="M466 136H516" marker-end="url(#af)"/>
+        <path class="ar" d="M712 136H754" marker-end="url(#af)"/>
+
+        <!-- iteration loop -->
+        <path class="ar loop" d="M617 88C617 30 380 30 380 82" marker-end="url(#af)"/>
+        <text class="note" x="420" y="30">the blind spot becomes the 6th, then 7th, lens</text>
+
+        <!-- turn -->
+        <path class="ar b" d="M855 184V250" marker-end="url(#ab)"/>
+
+        <!-- backward row -->
+        <rect class="box bwd" x="760" y="256" width="190" height="96" rx="8"/>
+        <text class="t" x="776" y="286">5 · Adversarial review</text>
+        <text class="s" x="776" y="310">Score each finding; find</text>
+        <text class="s" x="776" y="328">the weakest link and bias</text>
+
+        <rect class="box bwd" x="522" y="256" width="190" height="96" rx="8"/>
+        <text class="t" x="538" y="286">6 · Primary sources</text>
+        <text class="s" x="538" y="310">Fresh agents re-find every</text>
+        <text class="s" x="538" y="328">citation; no blog summaries</text>
+
+        <rect class="box bwd" x="256" y="256" width="210" height="96" rx="8"/>
+        <text class="t" x="272" y="286">7 · Verdicts</text>
+        <text class="s" x="272" y="310">Confirm, correct, demote</text>
+        <text class="s" x="272" y="328">to "contested", or cut</text>
+
+        <rect class="box end" x="10" y="256" width="190" height="96" rx="8"/>
+        <text class="t" x="26" y="286">8 · A person signs</text>
+        <text class="s" x="26" y="310">What is safe to assert,</text>
+        <text class="s" x="26" y="328">to caveat, and to avoid</text>
+
+        <path class="ar b" d="M760 304H718" marker-end="url(#ab)"/>
+        <path class="ar b" d="M522 304H472" marker-end="url(#ab)"/>
+        <path class="ar b" d="M256 304H206" marker-end="url(#ab)"/>
+      </svg>
+      <figcaption>The forward path builds the argument. The backward path takes it apart, one claim at a time, starting from the finished draft and working back to the sources. The dashed loop is how the method improved: each briefing names the expert it lacked, and the next run includes that expert.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label">What I built<span>Eight steps</span></div>
+  <div>
+    <div class="lanes">
+      <div class="lane"><span class="n">1</span><span class="w"><i class="mk rules"></i>Rules</span><p><strong>Scope.</strong> State the question in one line, and name the reader who will act on it. The recommendations are written for that role, not for a general audience.</p></div>
+      <div class="lane"><span class="n">2</span><span class="w"><i class="mk ai"></i>AI</span><p><strong>Expert lenses.</strong> Five agents research at once, as a practitioner, an academic, a skeptic, an economist, and a historian. Each returns a position, its strongest evidence with sources, and the one thing only that expert would say.</p></div>
+      <div class="lane"><span class="n">3</span><span class="w"><i class="mk ai"></i>AI</span><p><strong>Contradiction map.</strong> Where do the lenses directly disagree? Which evidence is strongest? What does every lens confirm, even the opponents? And what did no lens cover?</p></div>
+      <div class="lane"><span class="n">4</span><span class="w"><i class="mk rules"></i>Rules</span><p><strong>Draft.</strong> A fixed template: a 60-second summary, five findings ranked by reliability, the hidden connection, the missing lens, actions for the reader, and the one question that would change the answer.</p></div>
+      <div class="lane"><span class="n">5</span><span class="w"><i class="mk ai"></i>AI</span><p><strong>Adversarial review.</strong> Score each finding from 1 to 10 on evidence quality, not on confidence. Peer-reviewed causal studies rank above official data, then single surveys, analogies, and preprints.</p></div>
+      <div class="lane"><span class="n">6</span><span class="w"><i class="mk ai"></i>AI</span><p><strong>Primary-source check.</strong> New agents, told to be skeptical, re-find every citation at its source and confirm the title, year, figure, and method as published.</p></div>
+      <div class="lane"><span class="n">7</span><span class="w"><i class="mk rules"></i>Rules</span><p><strong>Verdicts applied.</strong> Wrong figures are fixed, thin claims move to a "contested" sidebar, and anything that can't be found is cut. A banner states the tally: checked, fabricated, corrected, and demoted.</p></div>
+      <div class="lane"><span class="n">8</span><span class="w"><i class="mk person"></i>Person</span><p><strong>Sign-off.</strong> I read the briefing and its claim-safety guide (what is safe to say, what needs a caveat, and what to avoid) before anything from it goes into a decision, a pitch, or an email.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label">Iterating<span>The 6th and 7th lenses</span></div>
+  <div class="prose">
+    <p>Every briefing ends with a box called "the missing lens": the expert whose view no one on the panel represented. At first it was a disclosure, an honest note on the limits of five generalists. Then I started running it.</p>
+    <div class="runs">
+      <div class="run"><h4>Sustainable aviation fuel<small>6th and 7th lenses</small></h4><p>The first pass, with the standard five, listed mostly US producers and relied on an industry claim that EU and UK mandates had failed to raise output. A Global Supply &amp; Trade lens and a Buyer &amp; Verifier lens found that Europe's mandates were met in 2025, largely with Chinese supply, and they changed the test of a delivery from "a plant came online" to "a named buyer retired the fuel in a registry."</p></div>
+      <div class="run"><h4>ERP deployments<small>6th lens, 7th named</small></h4><p>A contract and procurement lawyer, run on the second pass, found that contracts reallocate risk rather than remove it: they change who pays for a typical overrun, not whether one happens. That run then named the next gap, the frontline workforce, which bears the cost of fit-to-standard and which no lens had asked.</p></div>
+      <div class="run"><h4>Space robot tool changers<small>6th lens</small></h4><p>A mechanical engineer added what the historians and economists could not: capture tolerance, whether a lead screw stays locked in vacuum, and how a jammed tool is freed. It fed the failure step in my <a href="patent-animation.html">patent animation</a>. The run named its own next lens, an analyst of China's space program.</p></div>
+      <div class="run"><h4>Consumer business models<small>6th and 7th lenses</small></h4><p>For studies of how subscription and game companies keep customers, a game designer and a climate product strategist translated each company's mechanics into a different product.</p></div>
+    </div>
+    <p>Three lessons came out of it:</p>
+    <ul>
+      <li><strong>A specialist finds what generalists can't.</strong> In each of these runs, the added lens changed at least one finding rather than only confirming the first five.</li>
+      <li><strong>Added lenses aren't independent.</strong> The 6th and 7th lenses are briefed with the first five lenses' findings, so their agreement counts for less. The briefing says so.</li>
+      <li><strong>The blind spot repeats.</strong> Each run names the next missing expert. The test for running it is whether the decision rests on that specialty; if it does, the lens earns its place. The same test made food supply the eighth standing lens in <a href="el-nino-ready.html">El Niño Ready</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label">Why it transfers</div>
+  <div class="prose">
+    <p>Vendor selection, due diligence, a market entry, a board paper: any decision that rests on research has the same two risks, a view that's too narrow and evidence that won't survive a check. The forward path deals with the first, and the backward path with the second.</p>
+    <blockquote>Research you can sign is research someone has tried to break.</blockquote>
+    <p>A due-diligence version of the same method briefs me before calls, applications, and offers, on a company's finances, the work, and what is safe to say.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="label">Limits</div>
+  <div class="prose">
+    <p>The panel is one that I built. When simulated experts agree, that's a strong hypothesis, not the consensus of a field. The check confirms that a source exists and says what the briefing claims. It doesn't confirm that the source is right. The tallies above come from the briefings' own verification banners; 24 earlier or specialized runs use a different format and aren't counted.</p>
+  </div>
+</section>
+
+<section class="sec contact">
+  <div class="label">Contact</div>
+  <div>
+    <h2>Have a decision that rests on research nobody has checked?</h2>
+    <p>I can set up this method for your team's questions, with the sign-off step where you want it.</p>
+    <div class="addr"><a class="js-addr" href="../index.html#contact">angus [at] shawresearch.co</a><button class="copy" type="button">Copy</button></div>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Angus Shaw, PMP · Shaw Research · Greater Boston</span>
+  <a href="https://www.linkedin.com/in/angus-shaw-pmp">LinkedIn</a>
+</div></footer>
+<script src="../static/site.js"></script>
+</body>
+</html>
