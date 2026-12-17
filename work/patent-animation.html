@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 header,main,section{max-width:1240px;margin:0 auto;padding:0 20px}
-header{padding-top:28px;padding-bottom:14px}
+header{padding-top:28px;padding-bottom:24px}
 h1{font:700 clamp(30px,4.4vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 8px}
 h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px}
 header p{margin:0;color:var(--dim);max-width:70ch}
@@ -64,15 +64,30 @@ ol button[aria-current=step] .bar{display:block}
 .tl li.me::before{background:var(--hot);border-color:var(--hot)}
 .tl li.me time,.tl li.me h3{color:var(--hot)}
 @media(max-width:560px){.tl li{grid-template-columns:minmax(0,1fr)}.tl .st{justify-self:start}}
-.bars{display:grid;gap:10px;margin:8px 0 6px}
-.bars div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
-.bars i{display:block;height:14px;border-radius:3px;background:var(--hot)}
-.bars i.none{background:none;border:1px dashed var(--dim)}
-.bars em{font-style:normal;color:var(--dim);font-size:14px}
-.fit h4{margin:0 0 6px;font:600 15px Barlow,sans-serif;color:var(--hot)}
-.fit ul{margin:0;padding-left:18px;color:var(--dim);font-size:15px}
-.fit li{margin-bottom:6px}
-.takeaway{font-size:18px;max-width:70ch;margin:24px 0 0;padding:16px 18px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+@media(max-width:820px){.sum{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:22px}
+#lineage .card h3{margin:0}
+.card .sub{margin:6px 0 0;color:var(--dim);font-size:15px}
+.card h4{margin:0 0 12px;font:600 15px/1.2 Barlow,sans-serif;color:var(--hot)}
+.block+.block{border-top:1px solid var(--line);padding-top:20px}
+.rows{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 16px;align-items:center}
+.row b{font-weight:600;font-size:15px}
+.track{display:block;height:10px;border-radius:5px;background:#ffffff14;overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px;background:var(--hot)}
+.track.none{background:none;border:1px dashed #9aa6c299}
+.row small{grid-column:2;color:var(--dim);font-size:13px;line-height:1.2}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;line-height:1;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
+.card ul{margin:0;padding-left:18px;color:var(--dim);font-size:15px;display:grid;gap:6px}
+.takeaway{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 20px}
+.takeaway h4{margin:0;flex:0 0 auto}
+.takeaway p{margin:0;flex:1 1 420px;font-size:18px;line-height:1.5;max-width:80ch}
+.why{display:grid;gap:16px;margin-top:20px}
+.uses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.uses li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;color:var(--dim);font-size:15px;line-height:1.5}
+.uses b{display:block;color:var(--ink);font:700 20px/1.2 "Barlow Condensed",sans-serif;margin-bottom:6px}
 .note{color:var(--dim);font-size:14px;margin-top:10px}
 section{padding-top:28px;padding-bottom:28px;border-top:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
@@ -90,6 +105,14 @@ a{color:var(--cyan)}
 <p style="margin:0 0 14px;font-size:15px"><a href="../work.html">← Angus Shaw · Work</a></p>
 <h1>Three jaws, one screw: how a robot arm swaps tools in orbit</h1>
 <p>Patent CN115367152A from Harbin Institute of Technology (Shenzhen). One motor drives a lead screw, which pulls three hinged jaws shut. V-shaped grooves square the tool up as the jaws close, and a switch tells the motor when it's locked. Drag to orbit the model, and scroll to zoom.</p>
+<div class="why">
+<p>Simple jobs are hard in orbit. Astronauts work in pressurised gloves that tire the hands, every tool has to be tethered so it can't drift away, and each spacewalk needs long preparation and carries real risk. So robots take on more of the work, and a robot arm is only as useful as the tools it can pick up.</p>
+<ul class="uses">
+<li><b>Swap tools</b>One arm changes between a gripper, a wrench, a camera, and a refuelling nozzle, instead of a separate arm for each job. Every change is a dock and an undock, so the coupling has to work every time, for years.</li>
+<li><b>Service satellites</b>Repair, refuel, or upgrade spacecraft that would otherwise be written off when a part fails or the fuel runs out.</li>
+<li><b>Clear space junk</b>Dead satellites and spent rocket stages were never built to be grabbed: they have no handles, and many tumble. The first commercial servicer, MEV-1, docked by pushing a probe into a satellite's engine nozzle because nothing better existed. If new spacecraft carry a standard coupling like this one, a servicer can latch on and tow them clear at the end of their lives.</li>
+</ul>
+</div>
 </header>
 <main>
 <div>
@@ -128,28 +151,37 @@ a{color:var(--cyan)}
 <li><time>2026</time><div><h3>DARPA RSGS launches</h3><p>A robotic servicer with tool-changing arms launched on 21 July 2026. Demonstrations start once it reaches geostationary orbit, about a year later.</p></div><span class="st gr">In transit</span></li>
 </ol>
 
-<div class="cols">
-<div>
-<h3>The capture window shrank</h3>
-<p class="intro" style="margin-bottom:8px">Radial window the mechanism can catch, to scale.</p>
-<div class="bars">
-<div><span>Shuttle snare</span><span><i style="width:100%"></i><em>203 mm across</em></span></div>
-<div><span>SIROM</span><span><i style="width:6%"></i><em>12 mm (±6 mm)</em></span></div>
-<div><span>CN115367152A</span><span><i class="none" style="width:30%"></i><em>Not published</em></span></div>
-</div>
-<p class="intro" style="margin-top:14px">What passes through the joint grew: the snare held a payload, with 16 power and data lines on a special end effector. SIROM carries load, power, data, and fluid. CN115367152A carries load and a serial data link.</p>
-</div>
-<div class="fit">
-<h3>Where CN115367152A fits</h3>
-<h4>Inherits</h4>
-<ul><li>Three-point closure, as in the Shuttle snare</li><li>Tapered pins for final alignment</li><li>Either side can be active, as in iSSI and HOTDOCK</li><li>Electrical pass-through</li></ul>
-<h4>New</h4>
-<ul><li>One cheap lead screw drives all three jaws through a linkage</li></ul>
-<h4>Unproven</h4>
-<ul><li>Load, tolerance, and vacuum test data</li><li>Whether the screw stays locked in vacuum, where friction is very low</li><li>How a jammed tool is freed (see step 6)</li></ul>
+<div class="sum">
+<article class="card">
+<div><h3>The capture window shrank</h3><p class="sub">Each generation catches in a smaller window but carries more through the joint.</p></div>
+<div class="block">
+<h4>Window it can catch a tool in, to scale</h4>
+<div class="rows">
+<div class="row"><b>Shuttle snare</b><span class="track"><i style="width:100%"></i></span><small>203 mm across</small></div>
+<div class="row"><b>SIROM</b><span class="track"><i style="width:6%"></i></span><small>12 mm (±6 mm)</small></div>
+<div class="row"><b>CN115367152A</b><span class="track none"></span><small>Not published</small></div>
 </div>
 </div>
-<p class="takeaway">The mechanism has rarely been the limit. What decided each winner was whether a programme with hardware in orbit built it in. CN115367152A's future depends less on its three jaws than on whether a fleet, such as China's station or a servicing programme, adopts its flange.</p>
+<div class="block">
+<h4>What passes through the joint</h4>
+<div class="rows">
+<div class="row"><b>Shuttle snare</b><span class="tags"><span>Load</span><span>Power and data, on a special end effector</span></span></div>
+<div class="row"><b>SIROM</b><span class="tags"><span>Load</span><span>Power</span><span>Data</span><span>Fluid</span></span></div>
+<div class="row"><b>CN115367152A</b><span class="tags"><span>Load</span><span>Serial data</span></span></div>
+</div>
+</div>
+</article>
+<article class="card">
+<div><h3>Where CN115367152A fits</h3><p class="sub">What it takes from earlier designs, what it adds, and what is still unproven.</p></div>
+<div class="block"><h4>Inherits</h4>
+<ul><li>Three-point closure, as in the Shuttle snare</li><li>Tapered pins for final alignment</li><li>Either side can be active, as in iSSI and HOTDOCK</li><li>Electrical pass-through</li></ul></div>
+<div class="block"><h4>New</h4>
+<ul><li>One cheap lead screw drives all three jaws through a linkage</li></ul></div>
+<div class="block"><h4>Unproven</h4>
+<ul><li>Load, tolerance, and vacuum test data</li><li>Whether the screw stays locked in vacuum, where friction is very low</li><li>How a jammed tool is freed (see step 6)</li></ul></div>
+</article>
+<div class="card takeaway"><h4>The takeaway</h4><p>The mechanism has rarely been the limit. What decided each winner was whether a programme with hardware in orbit built it in. CN115367152A's future depends less on its three jaws than on whether a fleet, such as China's station or a servicing programme, adopts its flange.</p></div>
+</div>
 <p class="note">Sources: <a href="https://doi.org/10.1146/annurev-control-042920-011106">Henshaw et al. 2022</a>, <a href="https://ntrs.nasa.gov/api/citations/20110015563/downloads/20110015563.pdf">Jorgensen &amp; Bains 2011</a>, <a href="https://www.nasa.gov/blogs/stationreport/2018/01/23/iss-daily-summary-report-1-23-2018">NASA ISS report, Jan 2018</a>, <a href="https://www.intelsat.com/?p=13534">Intelsat</a>, <a href="https://www.satellitetoday.com/technology/2023/06/20/intelsat-orders-fourth-satellite-extension-mission-from-northrop-grumman">Via Satellite</a>, <a href="https://spacenews.com/?p=124729">SpaceNews (iSSI)</a>, <a href="https://oig.nasa.gov/wp-content/uploads/2023/10/ig-24-002.pdf">NASA OIG</a>, <a href="https://www.nasa.gov/missions/update-on-status-of-nasas-osam-1-project/">NASA (OSAM-1)</a>, <a href="https://www.group.sener/wp-content/uploads/2023/11/2026_SIROM-Brochure.pdf">SENER brochure</a>, <a href="https://indico.esa.int/event/516/contributions/9972/attachments/6269/10775/CSD2024_Lazaro_SIROMLATESTDEVELOPMENTS.pdf">SENER test slides</a>, <a href="https://www.spaceapplications.com/wp-content/uploads/2019/05/Product-Sheet_-HOTDOCK.pdf">HOTDOCK sheet</a>, <a href="https://www.darpa.mil/news/2026/robotic-servicing-of-geosynchronous-satellites-lifts-off">DARPA</a>. Each was checked against its primary source in a research briefing on 2026-12-16.</p>
 </section>
 
