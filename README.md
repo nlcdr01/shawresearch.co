@@ -20,6 +20,8 @@ Static personal site for Angus Shaw, PMP (Shaw Research). Plain HTML and CSS, no
 
 Adding a write-up: copy `work/el-nino-ready.html`, change the content, and link it from `work.html` (and the home-page card if it is featured).
 
+**Link rule (2026-12-31):** every new link to another website, or to a standalone piece such as `work/patent-animation.html`, opens in a new tab: `target="_blank" rel="noopener"`. Links between this site's own pages stay in the same tab.
+
 Preview locally: `py -3 -m http.server 8000` in this folder, then open http://localhost:8000.
 
 ## Deploy (one-time)
