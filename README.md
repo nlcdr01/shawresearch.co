@@ -8,7 +8,9 @@ Static personal site for Angus Shaw, PMP (Shaw Research). Plain HTML and CSS, no
 
 | Path | What |
 |---|---|
-| `index.html` | About: hero + Fig. 1, what I do, track record, results, AI at work, writing, contact |
+| `index.html` | Home = Delivery: engagements, implementations, utility and public-sector programs, how I work now, contact |
+| `carbon.html` | Carbon: hero + Fig. 1, what I do, track record, results, AI at work, writing, contact (was the home page until 2026-12-31) |
+| `delivery.html` | Redirect to `/`; keep it, the link was shared before the swap |
 | `cv.html` | Public CV summary (no address or phone) |
 | `work.html` | The six launch skills (#1–5, #9 from `projects/ai-portfolio/transferable-skills.md`) |
 | `work/el-nino-ready.html` | Skill #1 write-up |
